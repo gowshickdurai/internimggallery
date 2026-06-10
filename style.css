@@ -1,0 +1,201 @@
+/* =========================================
+   Base Reset & Global Styles
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Color Palette - Dark Nature Theme */
+    --bg-primary: #0a0f0d;
+    --bg-secondary: #121c18;
+    --accent-color: #2ecc71; /* Vibrant leaf green */
+    --accent-glow: rgba(46, 204, 113, 0.3);
+    --text-primary: #f4fcf8;
+    --text-secondary: #9eb8ad;
+    --card-bg: rgba(20, 32, 27, 0.7);
+    --card-border: rgba(255, 255, 255, 0.05);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    /* Rich, dark radial gradient background */
+    background: radial-gradient(circle at top right, #121c18, #050806);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* =========================================
+   Header Styling (Glassmorphism effect)
+   ========================================= */
+.gallery-header {
+    text-align: center;
+    padding: 5rem 1.5rem 4rem;
+    background: rgba(10, 15, 13, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--card-border);
+    margin-bottom: 4rem;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative subtle top glow */
+.gallery-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+    opacity: 0.5;
+}
+
+.gallery-header h1 {
+    font-size: 3rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    letter-spacing: -0.5px;
+    background: linear-gradient(to right, #ffffff, var(--accent-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+.gallery-header p {
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   Gallery Container - CSS Grid
+   ========================================= */
+.gallery-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 0 1.5rem;
+    max-width: 1250px;
+    margin: 0 auto 5rem auto;
+    width: 100%;
+}
+
+/* =========================================
+   Gallery Item (Card) Styling
+   ========================================= */
+.gallery-item {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden; 
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(10px);
+    /* Subtle dark shadow */
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+    /* Smooth transition for card lift and glowing shadow */
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    aspect-ratio: 4 / 3; 
+}
+
+/* Hover effects for the card container */
+.gallery-item:hover {
+    box-shadow: 0 15px 40px var(--accent-glow), 0 0 15px rgba(0, 0, 0, 0.6);
+    transform: translateY(-8px);
+    border-color: rgba(46, 204, 113, 0.2);
+}
+
+/* =========================================
+   Image Styling
+   ========================================= */
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    display: block;
+    /* Slight initial darkening for mood */
+    filter: brightness(0.85) contrast(1.1);
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), filter 0.4s ease;
+}
+
+/* Hover effect: Zoom the image and restore full brightness */
+.gallery-item:hover img {
+    transform: scale(1.08);
+    filter: brightness(1.05) contrast(1.1);
+}
+
+/* Overlay gradient for premium feel */
+.gallery-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 40%;
+    background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+    pointer-events: none;
+    opacity: 0.6;
+    transition: opacity 0.4s ease;
+}
+
+.gallery-item:hover::after {
+    opacity: 0.2;
+}
+
+/* =========================================
+   Footer Styling
+   ========================================= */
+.gallery-footer {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    background: rgba(5, 8, 6, 0.9);
+    border-top: 1px solid var(--card-border);
+    margin-top: auto; 
+}
+
+.gallery-footer p {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--text-secondary);
+}
+
+/* =========================================
+   Responsive Breakpoints
+   ========================================= */
+
+/* Tablet (768px and above) */
+@media (min-width: 768px) {
+    .gallery-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2.5rem;
+        padding: 0 2.5rem;
+    }
+}
+
+/* Desktop (1024px and above) */
+@media (min-width: 1024px) {
+    .gallery-header {
+        padding: 6rem 2rem 5rem;
+    }
+
+    .gallery-header h1 {
+        font-size: 4rem;
+    }
+
+    .gallery-container {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 3rem;
+        padding: 0 3rem;
+    }
+}
