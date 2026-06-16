@@ -66,7 +66,9 @@ body {
     letter-spacing: -0.5px;
     background: linear-gradient(to right, #ffffff, var(--accent-color));
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
+    color: transparent;
     text-shadow: 0 4px 20px rgba(0,0,0,0.4);
 }
 
@@ -79,6 +81,44 @@ body {
 }
 
 /* =========================================
+   Category Sections & Wrapper
+   ========================================= */
+.gallery-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+    margin-bottom: 5rem;
+    width: 100%;
+}
+
+.category-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 2.5rem;
+    color: var(--text-primary);
+    font-weight: 600;
+    letter-spacing: 1px;
+    position: relative;
+    display: inline-block;
+    left: 50%;
+    transform: translateX(-50%);
+    text-transform: uppercase;
+}
+
+.category-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background: var(--accent-color);
+    border-radius: 2px;
+    box-shadow: 0 0 10px var(--accent-glow);
+}
+
+/* =========================================
    Gallery Container - CSS Grid
    ========================================= */
 .gallery-container {
@@ -87,7 +127,7 @@ body {
     gap: 2rem;
     padding: 0 1.5rem;
     max-width: 1250px;
-    margin: 0 auto 5rem auto;
+    margin: 0 auto;
     width: 100%;
 }
 
